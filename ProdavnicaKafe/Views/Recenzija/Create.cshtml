@@ -1,0 +1,33 @@
+﻿@using ProdavnicaKafe.Models.BO;
+
+@model ProdavnicaKafe.Models.BO.RecenzijaBO
+
+<h4>Ostavi recenziju za @Model.Proizvod?.Naziv</h4>
+
+<form asp-action="Create" asp-controller="Recenzija" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="ProizvodID" />
+
+    <div class="form-group">
+        <label asp-for="Ocena">Ocena (1-5)</label>
+        <input asp-for="Ocena" class="form-control" />
+        <span asp-validation-for="Ocena" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Komentar">Komentar</label>
+        <textarea asp-for="Komentar" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Komentar" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Pošalji recenziju</button>
+</form>
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

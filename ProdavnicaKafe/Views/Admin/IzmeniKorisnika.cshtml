@@ -1,0 +1,23 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IdentityUser
+
+@{
+    ViewData["Title"] = "Izmeni korisnika";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Izmeni korisnika</h1>
+
+    <form asp-action="IzmeniKorisnika" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sačuvaj izmene</button>
+        <a asp-action="SviKorisnici" class="btn btn-secondary">Nazad</a>
+    </form>
+
+</div>

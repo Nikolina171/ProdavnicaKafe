@@ -1,0 +1,137 @@
+﻿@model IEnumerable<ProdavnicaKafe.Models.BO.PorudzbinaBO>
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Moje porudžbine";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var korisnikId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+
+<div class="container mt-4">
+    <h2>Moje porudžbine</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var p in Model)
+        {
+            <div class="table-responsive mb-5">
+                <table class="table table-striped table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Datum</th>
+                            <th>Status</th>
+                            <th>Ukupan iznos</th>
+                            <th>Napomena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>@p.Datum.ToString("dd.MM.yyyy")</strong></td>
+                            <td>
+                                @{
+                                    var statusClass = p.Status?.ToLower() switch
+                                    {
+                                        "pending" => "badge bg-warning text-dark",
+                                        "completed" => "badge bg-success",
+                                        "cancelled" => "badge bg-danger",
+                                        "processing" => "badge bg-info",
+                                        _ => "badge bg-secondary"
+                                    };
+                                }
+                                <span class="@statusClass">@p.Status</span>
+                            </td>
+                            <td><strong>@p.UkupanIznos.ToString("N0") RSD</strong></td>
+                            <td>@p.Napomena</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                @if (p.Stavke != null && p.Stavke.Any())
+                {
+                    <table class="table table-sm table-bordered mt-3">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Proizvod</th>
+                                <th>Količina</th>
+                                <th>Cena</th>
+                                <th>Ukupno</th>
+                                <th>Recenzija</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var stavka in p.Stavke)
+                            {
+                                var recenzijaPostoji = stavka.Proizvod?.Recenzije?.Any(r => r.KorisnikId == korisnikId) ?? false;
+
+                                <tr>
+                                    <td>@(stavka.Proizvod?.Naziv ?? "Nepoznat proizvod")</td>
+                                    <td class="text-end">@stavka.Kolicina</td>
+                                    <td class="text-end">@stavka.Cena.ToString("N0") RSD</td>
+                                    <td class="text-end"><strong>@((stavka.Cena * stavka.Kolicina).ToString("N0")) RSD</strong></td>
+                                    <td class="text-center">
+                                        @if (!recenzijaPostoji && p.Status == "Završeno")
+                                        {
+                                            <a asp-controller="Recenzija" asp-action="Create" asp-route-proizvodId="@stavka.ProizvodID" class="btn btn-sm btn-outline-primary">
+                                                Ostavi recenziju
+                                            </a>
+                                        }
+                                        else if (!recenzijaPostoji)
+                                        {
+                                            <button class="btn btn-sm btn-outline-secondary" disabled title="Recenzija dostupna nakon završetka porudžbine">
+                                                Recenzija nije dostupna
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">Recenzija poslata</span>
+                                        }
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <h4>Nemate porudžbina</h4>
+            <p class="mb-0">Još uvek niste napravili nijednu porudžbinu.</p>
+        </div>
+    }
+</div>
+
+<style>
+    .table-responsive {
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(89,49,150,1);
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table-dark th {
+        background-color: rgba(89,49,150,1);
+        color: white;
+        border: none;
+        font-weight: 600;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(0,156,220,0.1);
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .btn-outline-primary {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
+    }
+</style>

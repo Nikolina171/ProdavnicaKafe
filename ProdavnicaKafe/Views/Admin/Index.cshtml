@@ -1,0 +1,26 @@
+﻿
+@model ProdavnicaKafe.Models.Admin.Dashboard
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4">Admin Dashboard</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h5 class="card-title">Ukupno porudžbina</h5>
+                <span class="badge bg-primary fs-5">@Model.UkupnoPorudzbina</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-warning">
+            <div class="card-body">
+                <h5 class="card-title">Nove porudžbine</h5>
+                <span class="badge bg-warning text-dark fs-5">@Model.NovePorudzbine</span>
+            </div>
+        </div>
+    </div>
+</div>

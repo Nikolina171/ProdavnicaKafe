@@ -1,0 +1,264 @@
+﻿@using ProdavnicaKafe.Models.BO;
+@using Microsoft.AspNetCore.Identity;
+@using Microsoft.AspNetCore.Http;
+
+@if (TempData["RegistrationSuccess"] != null)
+{
+	<script>
+		window.onload = function() {
+			alert('@TempData["RegistrationSuccess"]');
+		};
+	</script>
+}
+
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.AntiForgeryToken()
+@model ProizvodDisplayModel
+@inject Microsoft.AspNetCore.Identity.SignInManager<IdentityUser> SignInManager
+
+@{
+	ViewData["Title"] = "Početna";
+}
+@{
+	var kodovi = ViewBag.AktivniKodovi as List<PromoKodBO>;
+}
+
+@if (!User.IsInRole("Admin"))
+{
+	@if (kodovi != null && kodovi.Any())
+	{
+		foreach (var kod in kodovi)
+		{
+			<div class="alert alert-info alert-dismissible fade show promo-banner" role="alert">
+				Iskoristite promo kod <strong>@kod.Kod</strong> za popust!
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+		}
+	}
+}
+<!-- Search forma -->
+<div class="my-4 container" id="proizvodi">
+	<form class="row row-cols-lg-auto g-3 align-items-center" method="get" action="@Url.Action("Index")#proizvodi">
+		@Html.AntiForgeryToken()
+
+		<!-- Kategorije -->
+		<div class="col-12">
+			<label class="visually-hidden" for="kategorijaId">Kategorije</label>
+			<select class="form-select" name="kategorijaId" id="kategorijaId">
+				<option value="0">Sve kategorije</option>
+				@if (Model.Kategorije != null)
+				{
+					foreach (var kategorija in Model.Kategorije)
+					{
+						if (kategorija.KategorijaID == Model.KategorijaID)
+						{
+							<option value="@kategorija.KategorijaID" selected>@kategorija.Naziv</option>
+						}
+						else
+						{
+							<option value="@kategorija.KategorijaID">@kategorija.Naziv</option>
+						}
+					}
+				}
+			</select>
+		</div>
+		<!-- Sortiranje po ceni -->
+		<div class="col-12">
+			<label class="visually-hidden" for="sort">Sortiraj po ceni</label>
+			<select class="form-select" name="sort" id="sort">
+				<option value="">Sortiranje</option>
+				<option value="asc" selected="@(ViewBag.Sort == "asc" ? "selected" : null)">Od najjeftinijeg</option>
+				<option value="desc" selected="@(ViewBag.Sort == "desc" ? "selected" : null)">Od najskupljeg</option>
+			</select>
+		</div>
+		<!-- Search -->
+		<div class="col-12">
+			<label class="visually-hidden" for="searchTerm">Pretraži po imenu</label>
+			<div class="input-group">
+				<div class="input-group-text">
+					<i class="fas fa-search"></i>
+				</div>
+				<input type="text"
+						 class="form-control"
+						 name="searchTerm"
+						 value="@Model.SearchTerm"
+						 placeholder="Pretraži po imenu"
+						 id="searchTerm">
+			</div>
+		</div>
+
+		
+		<!-- Button -->
+		<div class="col-12">
+			<button type="submit" class="btn btn-primary">
+				<i class="fas fa-search"></i> Pretraži
+			</button>
+		</div>
+		
+		<div class="col-12">
+			<a href="@($"{Url.Action("Index")}#proizvodi")" class="btn btn-secondary">
+				<i class="fas fa-times"></i> Obriši
+			</a>
+		</div>
+	</form>
+</div>
+
+<!-- Pretraga -->
+@if (!string.IsNullOrEmpty(Model.SearchTerm) || Model.KategorijaID > 0)
+{
+	<div class="container mb-3">
+		<div class="alert alert-info">
+			<strong>Rezultati pretrage:</strong>
+			@if (!string.IsNullOrEmpty(Model.SearchTerm))
+			{
+				<span>Za termin: "<strong>@Model.SearchTerm</strong>"</span>
+			}
+			@if (Model.KategorijaID > 0)
+			{
+				string? kategorijaNaziv = null;
+				if (Model.Kategorije != null)
+				{
+					foreach (var kat in Model.Kategorije)
+					{
+						if (kat.KategorijaID == Model.KategorijaID)
+						{
+							kategorijaNaziv = kat.Naziv;
+							break;
+						}
+					}
+				}
+
+				@if (!string.IsNullOrEmpty(kategorijaNaziv))
+				{
+					<span> U kategoriji: "<strong>@kategorijaNaziv</strong>"</span>
+				}
+			}
+		</div>
+	</div>
+}
+
+<!-- Prikaz proizvoda -->
+<div class="container">
+	<div class="row">
+		@if (Model.Proizvodi != null && Model.Proizvodi.Any())
+		{
+			foreach (var proizvod in Model.Proizvodi)
+			{
+				<div class="col-md-6 col-lg-4 col-xl-3 mb-4">
+					<div class="card h-100">
+						<img src="@($"/slike/{proizvod.SlikaUrl}")"
+							 alt="@proizvod.Naziv"
+							 class="card-img-top"
+							 style="height: 200px; object-fit: cover;" />
+						<div class="card-body d-flex flex-column">
+							<h5 class="card-title">@proizvod.Naziv</h5>
+							<p class="card-text flex-grow-1">@proizvod.Opis</p>
+							<p class="card-text">
+								<strong>@proizvod.Cena.ToString("C", new System.Globalization.CultureInfo("sr-Latn-RS"))</strong>
+							</p>
+							<div class="mt-auto">
+								@if (!User.IsInRole("Admin"))
+								{
+									<a href="#" type="button" onclick="dodajStavku(@proizvod.ProizvodID)" class="btn btn-primary w-100">Dodaj u korpu</a>
+								}
+
+							</div>
+						</div>
+					</div>
+				</div>
+			}
+		}
+		else
+		{
+			<div class="col-12">
+				<div class="alert alert-warning text-center">
+					<h4><i class="fas fa-exclamation-triangle"></i> Nema rezultata</h4>
+					@if (!string.IsNullOrEmpty(Model.SearchTerm) || Model.KategorijaID > 0)
+					{
+						<p>Nema proizvoda koji odgovaraju kriterijumima pretrage.</p>
+						<a href="@Url.Action("Index")" class="btn btn-primary">Prikaži sve proizvode</a>
+					}
+					else
+					{
+						<p>Trenutno nema dostupnih proizvoda.</p>
+					}
+				</div>
+			</div>
+		}
+	</div>
+</div>
+
+<!-- Broj rezultata -->
+@if (Model.Proizvodi != null)
+{
+	<div class="container mt-4">
+		<div class="row">
+			<div class="col-12 text-center">
+				<p class="text-muted">
+					<strong>Prikazano @Model.Proizvodi.Count() proizvoda</strong>
+				</p>
+			</div>
+		</div>
+	</div>
+}
+
+@section Scripts {
+	<script>
+		// Dodaje proizvod u korpu
+		async function dodajStavku(proizvodId) {
+			const isLoggedIn = '@(SignInManager.IsSignedIn(User) ? "true" : "false")';
+			if (isLoggedIn !== "true") {
+				alert("Morate biti prijavljeni da biste dodali proizvod u korpu.");
+				window.location.href = "/Identity/Account/Login";
+				return;
+			}
+
+			try {
+				const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+				const formData = new URLSearchParams();
+				formData.append('proizvodId', proizvodId);
+				formData.append('kolicina', 1);
+				formData.append('__RequestVerificationToken', token);
+
+				console.log('Attempting to add product:', proizvodId);
+
+				const response = await fetch('@Url.Action("Dodaj", "Korpa")', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/x-www-form-urlencoded'
+					},
+					body: formData.toString()
+				});
+
+				if (response.status === 401) {
+					alert("Morate biti prijavljeni da biste dodali proizvod u korpu.");
+					window.location.href = "/Identity/Account/Login";
+					return;
+				}
+
+				if (response.ok) {
+					const data = await response.json();
+					console.log('Server response (Dodaj):', data);
+					updateCartBadge(data.ukupnoStavki);
+					showAddedToast();
+				} else {
+					const errorText = await response.text();
+					console.error('Server error (Dodaj):', errorText);
+					alert("Greška pri dodavanju proizvoda u korpu.");
+				}
+			} catch (error) {
+				console.error("Greška (Dodaj):", error);
+				alert("Greška pri konekciji sa serverom.");
+			}
+		}
+			 setTimeout(() => {
+			document.querySelectorAll('.promo-banner').forEach(banner => {
+				banner.classList.remove('show');
+			});
+		}, 5000);
+
+	</script>
+}

@@ -1,0 +1,9 @@
+﻿@{
+    ViewData["Title"] = "Porudžbina uspešna";
+}
+
+<div class="alert alert-success">
+    @TempData["Poruka"]
+</div>
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-primary">Nazad na početnu</a>

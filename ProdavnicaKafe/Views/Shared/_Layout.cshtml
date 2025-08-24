@@ -1,0 +1,147 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web aplikacija za prodaju kafe</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">Prodavnica Kafe</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarColor01">
+                <ul class="navbar-nav me-auto">
+                    <!-- Proizvodi (uvek prikazano) -->
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                           href="@Url.Action("Index", "Home")">
+                            Proizvodi
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Recenzija" asp-action="Index">Recenzije</a>
+                    </li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" && ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")"
+                               asp-controller="Admin" asp-action="SvePorudzbine">
+                                Pregled porudžbina
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "SviKorisnici"
+                             && ViewContext.RouteData.Values["controller"]?.ToString() == "Admin"
+                             ? "active" : "")"
+                               asp-controller="Admin" asp-action="SviKorisnici">
+                                Svi korisnici
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Proizvodi"
+                         && ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")"
+                               asp-controller="Admin" asp-action="Proizvodi">
+                                Upravljanje proizvodima
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "NajprodavanijiProizvodi"
+                                                                   && ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")"
+                               asp-controller="Admin" asp-action="NajprodavanijiProizvodi">
+                                Izveštaji
+                            </a>
+                        </li>
+
+                    }
+
+                    <!-- Moje porudžbine (samo za usera koji nije admin) -->
+                    @if (SignInManager.IsSignedIn(User) && !User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Porudzbina" ? "active" : "")"
+                               href="@Url.Action("Porudzbina", "Porudzbina")">
+                                Moje porudžbine
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+                <!-- Login / Logout sekcija -->
+                @await Html.PartialAsync("_LoginPartial")
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <!-- Toast notification -->
+    <div id="cartToast" class="toast position-fixed bottom-0 end-0 m-3" role="alert">
+        <div class="toast-header">
+            <i class="bi bi-cart-check text-success me-2"></i>
+            <strong class="me-auto">Korpa</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            Proizvod je uspešno dodat u korpu!
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <script>
+        function updateCartBadge(count) {
+            const badge = document.getElementById('brojKorpa');
+            if (badge) {
+                badge.innerText = count;
+            }
+        }
+
+        function showAddedToast() {
+            const toastEl = document.getElementById('cartToast');
+            if (toastEl && window.bootstrap?.Toast) {
+                const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+                toast.show();
+            } else if (toastEl) {
+                // fallback
+                toastEl.style.display = 'block';
+                setTimeout(() => toastEl.style.display = 'none', 3000);
+            } else {
+                alert('Proizvod je dodat u korpu.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const isLoggedIn = '@(SignInManager.IsSignedIn(User) ? "true" : "false")';
+            const userIsAdmin = '@(User.IsInRole("Admin") ? "true" : "false")';
+
+            if (isLoggedIn === "true" && userIsAdmin === "false") {
+                try {
+                    const response = await fetch('/Korpa/BrojStavki');
+                    if (response.ok) {
+                        const data = await response.json();
+                        updateCartBadge(data.broj);
+                    } else {
+                        console.error("Greška pri dohvaćanju početnog broja stavki: ", response.statusText);
+                    }
+                } catch (err) {
+                    console.error("Greška pri učitavanju broja stavki: ", err);
+                }
+            }
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

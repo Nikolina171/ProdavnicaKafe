@@ -1,0 +1,9 @@
+﻿@{
+    ViewData["Title"] = "Greška";
+}
+
+<div class="alert alert-danger">
+    @TempData["Poruka"]
+</div>
+
+<a href="@Url.Action("Checkout", "Korpa")" class="btn btn-warning">Pokušaj ponovo</a>

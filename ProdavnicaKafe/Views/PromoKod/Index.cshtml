@@ -1,0 +1,93 @@
+﻿@using ProdavnicaKafe.Models.BO
+@model List<PromoKodBO>
+
+@{
+    ViewData["Title"] = "Lista promo kodova";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Lista promo kodova</h1>
+
+    @if (TempData["Poruka"] != null)
+    {
+        <div class="alert alert-success">@TempData["Poruka"]</div>
+    }
+
+    <div class="table-responsive mb-5">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Kod</th>
+                    <th>Popust</th>
+                    <th>Ističe</th>
+                    <th>Aktivan</th>
+                    <th>Akcije</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var kod in Model)
+                {
+                    <tr>
+                        <td>@kod.Kod</td>
+                        <td>@kod.PopustProcenat %</td>
+                        <td>@kod.DatumIsteka.ToShortDateString()</td>
+                        <td>
+                            @if (kod.Aktivan)
+                            {
+                                <span class="badge bg-success">Aktivan</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Neaktivan</span>
+                            }
+                        </td>
+                        <td>
+                            @if (kod.Aktivan)
+                            {
+                                <form asp-action="Deaktiviraj" asp-route-id="@kod.PromoKodID" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Da li ste sigurni da želite deaktivirati ovaj kod?');">
+                                         Deaktiviraj
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Neaktivan</span>
+                            }
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .table-responsive {
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(89,49,150,1);
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table-dark th {
+        background-color: rgba(89,49,150,1);
+        color: white;
+        border: none;
+        font-weight: 600;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(0,156,220,1);
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+</style>

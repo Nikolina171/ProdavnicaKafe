@@ -1,0 +1,35 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        @if (!User.IsInRole("Admin"))
+        {
+            <li class="nav-item">
+                <a href="@Url.Action("Index", "Korpa")" class="nav-link position-relative">
+                    <i class="bi bi-cart3" style="font-size: 1.2rem;"></i>
+                    <span id="brojKorpa" class="position-absolute top-10 start-100 translate-middle badge rounded-pill bg-info" style="margin-top: -0.3rem;">
+                        @(ViewBag.BrojStavkiUKorpi ?? 0)
+                    </span>
+                </a>
+            </li>
+        }
+
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="nav-link btn btn-link text-secondary">Odjavi se</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Registruj se</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Uloguj se</a>
+        </li>
+    }
+</ul>
