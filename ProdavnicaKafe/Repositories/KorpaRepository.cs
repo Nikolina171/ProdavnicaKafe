@@ -162,28 +162,59 @@ namespace ProdavnicaKafe.Repositories
                 .ThenInclude(s => s.Proizvod)
                 .FirstOrDefaultAsync(k => k.KorisnikId == korisnikId);
 
-            if (korpa == null || korpa.Stavke == null || !korpa.Stavke.Any())
+            if (korpa == null || !korpa.Stavke.Any())
                 throw new Exception("Korpa je prazna");
 
             using var transaction = await _db.Database.BeginTransactionAsync();
 
             try
             {
+                decimal ukupno = korpa.Stavke.Sum(s => s.Cena * s.Kolicina);
+                PromoKodBO? promo = null;
+
+                if (!string.IsNullOrEmpty(model.UnetiPromoKod))
+                {
+                    promo = await _db.PromoKodovi
+                        .FirstOrDefaultAsync(p => p.Kod == model.UnetiPromoKod);
+
+                    if (promo == null)
+                        throw new Exception("Promo kod ne postoji");
+
+                    if (!promo.Aktivan || promo.DatumIsteka < DateTime.Now)
+                        throw new Exception("Promo kod nije aktivan ili je istekao");
+
+                    if (ukupno < promo.MinimalnaVrednost)
+                        throw new Exception($"Promo kod važi samo za minimalnu vrednost {promo.MinimalnaVrednost}");
+
+                    bool vecKoriscen = await _db.KorisceniPromoKodovi
+                        .AnyAsync(k => k.KorisnikId == korisnikId && k.PromoKodID == promo.PromoKodID);
+
+                    if (vecKoriscen)
+                        throw new Exception("Već ste koristili ovaj promo kod");
+
+
+                    ukupno -= ukupno * (promo.PopustProcenat / 100m);
+                    if (ukupno < 0) ukupno = 0;
+                }
+
+                // Kreiranje porudžbine
                 var porudzbina = new PorudzbinaBO
                 {
                     KorisnikId = korisnikId,
                     Datum = DateTime.Now,
-                    UkupanIznos = korpa.Stavke.Sum(s => s.Cena * s.Kolicina),
+                    UkupanIznos = ukupno,
                     Status = "U obradi",
                     Ime = model.Ime,
                     Prezime = model.Prezime,
                     Email = model.Email,
                     Adresa = model.Adresa,
-                    Napomena = model.Napomena
+                    Napomena = model.Napomena,
+                    PromoKodID = promo?.PromoKodID
                 };
                 _db.Porudzbine.Add(porudzbina);
                 await _db.SaveChangesAsync();
 
+                // Stavke porudžbine i ažuriranje zaliha
                 foreach (var stavkaKorpe in korpa.Stavke)
                 {
                     var stavkaPorudzbine = new StavkaPorudzbineBO
@@ -205,6 +236,18 @@ namespace ProdavnicaKafe.Repositories
                     proizvod.KolicinaNaStanju -= stavkaKorpe.Kolicina;
                 }
 
+                // Zabeleži korišćenje promo koda
+                if (promo != null)
+                {
+                    var koriscenKod = new KorisceniPromoKodBO
+                    {
+                        KorisnikId = korisnikId,
+                        PromoKodID = promo.PromoKodID,
+                        DatumKoriscenja = DateTime.Now
+                    };
+                    _db.KorisceniPromoKodovi.Add(koriscenKod);
+                }
+
                 await _db.SaveChangesAsync();
                 _db.StavkeKorpe.RemoveRange(korpa.Stavke);
                 await _db.SaveChangesAsync();
@@ -219,6 +262,7 @@ namespace ProdavnicaKafe.Repositories
                 throw;
             }
         }
+
 
         private async Task<int> UkupnoStavki(string korisnikId)
         {

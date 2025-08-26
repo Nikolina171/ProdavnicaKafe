@@ -29,7 +29,7 @@
                     <tr>
                         <td>@stavka.Proizvod.Naziv</td>
                         <td>
-                            <img src="@($"/slike/{stavka.Proizvod.SlikaUrl}")" alt="@stavka.Proizvod.Naziv" style="width:80px; height:80px; object-fit:cover;" />
+                            <img src="@stavka.Proizvod.SlikaUrl" alt="@stavka.Proizvod.Naziv" style="width:80px; height:80px; object-fit:cover;" onerror="this.src='/slike/no-image.png'" />
                         </td>
                         <td>@stavka.Proizvod.Opis</td>
                         <td>@stavka.Proizvod.Cena.ToString("N2")</td>

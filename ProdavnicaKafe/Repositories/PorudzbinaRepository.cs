@@ -24,5 +24,7 @@ namespace ProdavnicaKafe.Repositories
                 .OrderByDescending(p => p.Datum)
                 .ToListAsync();
         }
+
+
     }
 }

@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using ProdavnicaKafe.Models;
 using ProdavnicaKafe.Models.BO;
 
 namespace ProdavnicaKafe.Data
@@ -28,15 +27,39 @@ namespace ProdavnicaKafe.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<KorisceniPromoKodBO>()
-                .HasKey(k => new { k.KorisnikId, k.PromoKodID });
-
+            // Mapiranje tabela
+            modelBuilder.Entity<KategorijaBO>().ToTable("Kategorija");
+            modelBuilder.Entity<BrendBO>().ToTable("Brend");
+            modelBuilder.Entity<ProizvodBO>().ToTable("Proizvod");
+            modelBuilder.Entity<RecenzijaBO>().ToTable("Recenzija");
+            modelBuilder.Entity<PorudzbinaBO>().ToTable("Porudzbina");
+            modelBuilder.Entity<StavkaPorudzbineBO>().ToTable("StavkaPorudzbine");
+            modelBuilder.Entity<PromoKodBO>().ToTable("PromoKod");
+            modelBuilder.Entity<KorisceniPromoKodBO>().ToTable("KorisceniPromoKod");
+            modelBuilder.Entity<IzvestajBO>().ToTable("Izvestaj");
             modelBuilder.Entity<KorpaBO>().ToTable("Korpa");
             modelBuilder.Entity<StavkaKorpeBO>().ToTable("StavkaKorpe");
 
+            
+            modelBuilder.Entity<KorisceniPromoKodBO>()
+                .HasKey(k => new { k.KorisnikId, k.PromoKodID });
+
             modelBuilder.Entity<PorudzbinaBO>()
-            .Property(p => p.Status)
-            .HasDefaultValue("U obradi");
+                .Property(p => p.Status)
+                .HasDefaultValue("U obradi");
+
+            modelBuilder.Entity<ProizvodBO>()
+                .Property(p => p.Cena)
+                .HasColumnType("decimal(18,2)");
+
+            modelBuilder.Entity<StavkaKorpeBO>()
+                .Property(s => s.Cena)
+                .HasColumnType("decimal(18,2)");
+
+            modelBuilder.Entity<StavkaPorudzbineBO>()
+                .Property(s => s.Cena)
+                .HasColumnType("decimal(18,2)");
+
         }
     }
 }

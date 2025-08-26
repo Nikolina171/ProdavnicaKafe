@@ -10,7 +10,7 @@ namespace ProdavnicaKafe.Controllers
     public class PorudzbinaController : Controller
     {
         private readonly IPorudzbinaRepository _repo;
-        
+
 
         public PorudzbinaController(IPorudzbinaRepository repo)
         {

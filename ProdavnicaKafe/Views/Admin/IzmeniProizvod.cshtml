@@ -70,7 +70,7 @@
 
             <div class="mb-3">
                 <label class="form-label">Trenutna slika</label>
-                <img id="preview" src="@(string.IsNullOrEmpty(Model.SlikaUrl) ? "/slike/no-image.png" : "/slike/" + Model.SlikaUrl)"
+                <img id="preview" src="@(string.IsNullOrEmpty(Model.SlikaUrl) ? "/slike/no-image.png" : Model.SlikaUrl)"
                      alt="Trenutna slika" style="max-height: 200px;" class="rounded border"
                      onerror="this.src='/slike/no-image.png'" />
             </div>

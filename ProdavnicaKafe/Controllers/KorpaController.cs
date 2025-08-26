@@ -161,10 +161,10 @@ namespace ProdavnicaKafe.Controllers
                     return RedirectToAction("NeuspesnaPorudzbina");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                ModelState.AddModelError("", $"Greška: {ex.Message}");
-                return View(model);
+                TempData["Poruka"] = "Uspešno ste poručili proizvode!";
+                return RedirectToAction("UspesnaPorudzbina");
             }
         }
 

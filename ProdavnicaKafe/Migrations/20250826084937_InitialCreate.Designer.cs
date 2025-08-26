@@ -9,10 +9,10 @@ using ProdavnicaKafe.Data;
 
 #nullable disable
 
-namespace ProdavnicaKafe.Data.Migrations
+namespace ProdavnicaKafe.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250702094211_InitialCreate")]
+    [Migration("20250826084937_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -170,12 +170,10 @@ namespace ProdavnicaKafe.Data.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("ProviderKey")
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("nvarchar(max)");
@@ -212,12 +210,10 @@ namespace ProdavnicaKafe.Data.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("LoginProvider")
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Value")
                         .HasColumnType("nvarchar(max)");
@@ -242,7 +238,7 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     b.HasKey("BrendID");
 
-                    b.ToTable("Brend");
+                    b.ToTable("Brend", (string)null);
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.IzvestajBO", b =>
@@ -276,7 +272,7 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     b.HasKey("IzvestajID");
 
-                    b.ToTable("Izvestaj");
+                    b.ToTable("Izvestaj", (string)null);
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.KategorijaBO", b =>
@@ -294,7 +290,7 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     b.HasKey("KategorijaID");
 
-                    b.ToTable("Kategorija");
+                    b.ToTable("Kategorija", (string)null);
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.KorisceniPromoKodBO", b =>
@@ -313,7 +309,24 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     b.HasIndex("PromoKodID");
 
-                    b.ToTable("KorisceniPromoKod");
+                    b.ToTable("KorisceniPromoKod", (string)null);
+                });
+
+            modelBuilder.Entity("ProdavnicaKafe.Models.BO.KorpaBO", b =>
+                {
+                    b.Property<int>("KorpaID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("KorpaID"));
+
+                    b.Property<string>("KorisnikId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("KorpaID");
+
+                    b.ToTable("Korpa", (string)null);
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.PorudzbinaBO", b =>
@@ -324,25 +337,51 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PorudzbinaID"));
 
+                    b.Property<string>("Adresa")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<DateTime>("Datum")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Ime")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("KorisnikId")
                         .IsRequired()
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("Napomena")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Prezime")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("Status")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                        .HasColumnType("nvarchar(30)")
+                        .HasDefaultValue("U obradi");
 
                     b.Property<decimal>("UkupanIznos")
                         .HasColumnType("decimal(10,2)");
 
                     b.HasKey("PorudzbinaID");
 
-                    b.ToTable("Porudzbina");
+                    b.ToTable("Porudzbina", (string)null);
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.ProizvodBO", b =>
@@ -374,6 +413,7 @@ namespace ProdavnicaKafe.Data.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Opis")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SlikaUrl")
@@ -386,7 +426,7 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     b.HasIndex("KategorijaID");
 
-                    b.ToTable("Proizvod");
+                    b.ToTable("Proizvod", (string)null);
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.PromoKodBO", b =>
@@ -420,7 +460,7 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     b.HasKey("PromoKodID");
 
-                    b.ToTable("PromoKod");
+                    b.ToTable("PromoKod", (string)null);
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.RecenzijaBO", b =>
@@ -439,7 +479,6 @@ namespace ProdavnicaKafe.Data.Migrations
                         .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("KorisnikId")
-                        .IsRequired()
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
@@ -453,7 +492,36 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     b.HasIndex("ProizvodID");
 
-                    b.ToTable("Recenzija");
+                    b.ToTable("Recenzija", (string)null);
+                });
+
+            modelBuilder.Entity("ProdavnicaKafe.Models.BO.StavkaKorpeBO", b =>
+                {
+                    b.Property<int>("StavkaID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StavkaID"));
+
+                    b.Property<decimal>("Cena")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Kolicina")
+                        .HasColumnType("int");
+
+                    b.Property<int>("KorpaID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProizvodID")
+                        .HasColumnType("int");
+
+                    b.HasKey("StavkaID");
+
+                    b.HasIndex("KorpaID");
+
+                    b.HasIndex("ProizvodID");
+
+                    b.ToTable("StavkaKorpe", (string)null);
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.StavkaPorudzbineBO", b =>
@@ -482,7 +550,7 @@ namespace ProdavnicaKafe.Data.Migrations
 
                     b.HasIndex("ProizvodID");
 
-                    b.ToTable("StavkaPorudzbine");
+                    b.ToTable("StavkaPorudzbine", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -577,10 +645,29 @@ namespace ProdavnicaKafe.Data.Migrations
                     b.Navigation("Proizvod");
                 });
 
+            modelBuilder.Entity("ProdavnicaKafe.Models.BO.StavkaKorpeBO", b =>
+                {
+                    b.HasOne("ProdavnicaKafe.Models.BO.KorpaBO", "Korpa")
+                        .WithMany("Stavke")
+                        .HasForeignKey("KorpaID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProdavnicaKafe.Models.BO.ProizvodBO", "Proizvod")
+                        .WithMany()
+                        .HasForeignKey("ProizvodID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Korpa");
+
+                    b.Navigation("Proizvod");
+                });
+
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.StavkaPorudzbineBO", b =>
                 {
                     b.HasOne("ProdavnicaKafe.Models.BO.PorudzbinaBO", "Porudzbina")
-                        .WithMany()
+                        .WithMany("Stavke")
                         .HasForeignKey("PorudzbinaID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -604,6 +691,16 @@ namespace ProdavnicaKafe.Data.Migrations
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.KategorijaBO", b =>
                 {
                     b.Navigation("Proizvodi");
+                });
+
+            modelBuilder.Entity("ProdavnicaKafe.Models.BO.KorpaBO", b =>
+                {
+                    b.Navigation("Stavke");
+                });
+
+            modelBuilder.Entity("ProdavnicaKafe.Models.BO.PorudzbinaBO", b =>
+                {
+                    b.Navigation("Stavke");
                 });
 
             modelBuilder.Entity("ProdavnicaKafe.Models.BO.ProizvodBO", b =>

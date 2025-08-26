@@ -20,6 +20,10 @@ namespace ProdavnicaKafe.Models.BO
         [Column(TypeName = "decimal(10,2)")]
         public decimal UkupanIznos { get; set; }
 
+        [ForeignKey("PromoKod")]
+        public int? PromoKodID { get; set; }
+        public PromoKodBO? PromoKod { get; set; }
+
         [Required]
         [MaxLength(30)]
         public string? Status { get; set; } = "Novo";
@@ -43,7 +47,7 @@ namespace ProdavnicaKafe.Models.BO
         [MaxLength(100)]
         public string? Napomena { get; set; }
 
-        public virtual ICollection<StavkaPorudzbineBO> Stavke { get; set; } = new Collection <StavkaPorudzbineBO>();
+        public virtual ICollection<StavkaPorudzbineBO> Stavke { get; set; } = new Collection<StavkaPorudzbineBO>();
 
     }
 }

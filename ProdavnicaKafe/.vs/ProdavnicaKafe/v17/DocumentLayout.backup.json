@@ -3,12 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\svira\\Desktop\\NikolinaSviracevicProdavnicaKafe\\ProdavnicaKafe\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{677BDC59-4D12-48C6-BC6F-0A6A180C9969}|ProdavnicaKafe.csproj|c:\\users\\svira\\desktop\\nikolinasviracevicprodavnicakafe\\prodavnicakafe\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{677BDC59-4D12-48C6-BC6F-0A6A180C9969}|ProdavnicaKafe.csproj|solutionrelative:areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{677BDC59-4D12-48C6-BC6F-0A6A180C9969}|ProdavnicaKafe.csproj|c:\\users\\svira\\desktop\\nikolinasviracevicprodavnicakafe\\prodavnicakafe\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{677BDC59-4D12-48C6-BC6F-0A6A180C9969}|ProdavnicaKafe.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{677BDC59-4D12-48C6-BC6F-0A6A180C9969}|ProdavnicaKafe.csproj|c:\\users\\svira\\desktop\\nikolinasviracevicprodavnicakafe\\prodavnicakafe\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{677BDC59-4D12-48C6-BC6F-0A6A180C9969}|ProdavnicaKafe.csproj|solutionrelative:data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -23,27 +19,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Register.cshtml.cs",
-              "DocumentMoniker": "C:\\Users\\svira\\Desktop\\NikolinaSviracevicProdavnicaKafe\\ProdavnicaKafe\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
-              "ToolTip": "C:\\Users\\svira\\Desktop\\NikolinaSviracevicProdavnicaKafe\\ProdavnicaKafe\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
-              "ViewState": "AgIAAFEAAAAAAAAAAAAswGIAAABIAAAAAAAAAA==",
+              "Title": "DbSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\svira\\Desktop\\NikolinaSviracevicProdavnicaKafe\\ProdavnicaKafe\\Data\\DbSeeder.cs",
+              "RelativeDocumentMoniker": "Data\\DbSeeder.cs",
+              "ToolTip": "C:\\Users\\svira\\Desktop\\NikolinaSviracevicProdavnicaKafe\\ProdavnicaKafe\\Data\\DbSeeder.cs",
+              "RelativeToolTip": "Data\\DbSeeder.cs",
+              "ViewState": "AgIAAAwBAAAAAAAAAAAgwAUBAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-24T19:18:10.144Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\svira\\Desktop\\NikolinaSviracevicProdavnicaKafe\\ProdavnicaKafe\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\svira\\Desktop\\NikolinaSviracevicProdavnicaKafe\\ProdavnicaKafe\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-24T19:14:30.473Z",
+              "WhenOpened": "2025-08-26T11:56:24.778Z",
               "EditorCaption": ""
             }
           ]

@@ -217,7 +217,7 @@ namespace ProdavnicaKafe.Controllers
                         await proizvod.SlikaFajl.CopyToAsync(stream);
                     }
 
-                    proizvod.SlikaUrl = fileName;
+                    proizvod.SlikaUrl = "/slike/" + fileName;
                 }
 
                 _context.Proizvodi.Add(proizvod);
